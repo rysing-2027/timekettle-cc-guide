@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code 使用教程 - 时空壶内部</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.8;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.4em;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.85;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        .info-banner {
+            background: #fff;
+            border-left: 4px solid #0f3460;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 40px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .info-banner h3 {
+            font-size: 1em;
+            color: #0f3460;
+            margin-bottom: 8px;
+        }
+
+        .info-banner a {
+            color: #0f3460;
+            word-break: break-all;
+        }
+
+        .step-card {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .step-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background: #0f3460;
+            color: white;
+            border-radius: 50%;
+            font-size: 1em;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .step-card h2 {
+            font-size: 1.35em;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #1d1d1f;
+        }
+
+        .step-card p, .step-card li {
+            font-size: 0.95em;
+            color: #424245;
+        }
+
+        .step-card ol, .step-card ul {
+            padding-left: 20px;
+            margin: 12px 0;
+        }
+
+        .step-card li {
+            margin-bottom: 10px;
+        }
+
+        .step-card li strong {
+            color: #1d1d1f;
+        }
+
+        .sub-section {
+            background: #f9f9fb;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+
+        .sub-section h3 {
+            font-size: 1.05em;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1d1d1f;
+        }
+
+        code {
+            background: #f0f0f5;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: "SF Mono", "Fira Code", "Cascadia Code", Menlo, Consolas, monospace;
+            font-size: 0.88em;
+            color: #c41a16;
+        }
+
+        .code-block {
+            background: #1d1d1f;
+            color: #f5f5f7;
+            padding: 16px 20px;
+            border-radius: 8px;
+            font-family: "SF Mono", "Fira Code", "Cascadia Code", Menlo, Consolas, monospace;
+            font-size: 0.88em;
+            overflow-x: auto;
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        .code-block .comment {
+            color: #6e7681;
+        }
+
+        .tip {
+            background: #fffbe6;
+            border-left: 4px solid #f5a623;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-size: 0.92em;
+        }
+
+        .tip::before {
+            content: "Tip";
+            display: inline-block;
+            font-weight: 700;
+            color: #f5a623;
+            margin-bottom: 4px;
+        }
+
+        .warning {
+            background: #fff0f0;
+            border-left: 4px solid #e53e3e;
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 16px 0;
+            font-size: 0.92em;
+        }
+
+        .warning::before {
+            content: "Important";
+            display: inline-block;
+            font-weight: 700;
+            color: #e53e3e;
+            margin-bottom: 4px;
+        }
+
+        .screenshot-placeholder {
+            background: #f0f0f5;
+            border: 2px dashed #c0c0c8;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            margin: 16px 0;
+            color: #86868b;
+            font-size: 0.9em;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px solid #e5e5ea;
+            margin: 20px 0;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #86868b;
+            font-size: 0.85em;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.78em;
+            font-weight: 600;
+        }
+
+        .badge-required {
+            background: #ffe5e5;
+            color: #e53e3e;
+        }
+
+        .badge-optional {
+            background: #e5f5e5;
+            color: #2e8b2e;
+        }
+
+        .file-ref {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f0f0f5;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            color: #424245;
+            margin: 4px 0;
+        }
+
+        .file-ref::before {
+            content: "📦";
+        }
+
+        .table-of-contents {
+            background: #fff;
+            border-radius: 12px;
+            padding: 24px 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+
+        .table-of-contents h3 {
+            font-size: 1.05em;
+            margin-bottom: 12px;
+            color: #1d1d1f;
+        }
+
+        .table-of-contents ol {
+            padding-left: 20px;
+        }
+
+        .table-of-contents li {
+            margin-bottom: 6px;
+        }
+
+        .table-of-contents a {
+            color: #0f3460;
+            text-decoration: none;
+        }
+
+        .table-of-contents a:hover {
+            text-decoration: underline;
+        }
+
+        .img-wrapper {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .img-wrapper img {
+            max-width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+
+        .img-caption {
+            font-size: 0.85em;
+            color: #86868b;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 1.6em;
+            }
+            .step-card {
+                padding: 24px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>Claude Code 使用教程</h1>
+    <p>从安装到配置，一步步教你在 VSCode 中使用 Claude Code</p>
+</div>
+
+<div class="container">
+
+    <div class="info-banner">
+        <h3>API 中转站</h3>
+        <p>公司 API 中转站地址（需飞书账号登录）：</p>
+        <p><a href="https://wcn1mla7jy1y.feishu.cn/wiki/W9TuwmWgAi7SlQkWulpcpnJfnYf?from=from_copylink" target="_blank">https://wcn1mla7jy1y.feishu.cn/wiki/W9TuwmWgAi7SlQkWulpcpnJfnYf</a></p>
+        <p style="margin-top: 8px; font-size: 0.9em; color: #86868b;">请先在中转站获取你的 API Key，后续配置需要用到。</p>
+    </div>
+
+    <div class="table-of-contents">
+        <h3>目录</h3>
+        <ol>
+            <li><a href="#step1">安装 CC Switch 和 VSCode</a></li>
+            <li><a href="#step2">在 VSCode 中安装 Claude Code 插件</a></li>
+            <li><a href="#step3">在中转站触发 CC Switch 配置</a></li>
+            <li><a href="#step4">使用 CC Switch 切换环境变量</a></li>
+        </ol>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="step-card" id="step1">
+        <div class="step-number">1</div>
+        <h2>安装 CC Switch 和 VSCode</h2>
+        <p>在开始之前，你需要先安装两个必备软件。安装包已经放在当前文件夹中：</p>
+
+        <div class="img-wrapper">
+            <img src="images/01-安装包.png" alt="安装包文件">
+            <p class="img-caption">当前文件夹中的两个安装包</p>
+        </div>
+
+        <div class="sub-section">
+            <h3>安装 CC Switch</h3>
+            <ol>
+                <li>双击打开 <span class="file-ref">CC-Switch-v3.14.1-macOS.dmg</span></li>
+                <li>在弹出的窗口中，将 <strong>CC Switch</strong> 图标拖动到 <strong>Applications</strong> 文件夹</li>
+                <li>首次打开时，如果系统提示"无法验证开发者"，前往 <strong>系统设置 → 隐私与安全性</strong>，点击 <strong>"仍要打开"</strong></li>
+                <li>CC Switch 安装成功后，会在菜单栏显示图标</li>
+            </ol>
+        </div>
+
+        <div class="sub-section">
+            <h3>安装 VSCode</h3>
+            <ol>
+                <li>双击打开 <span class="file-ref">VSCode-darwin-arm64.dmg</span></li>
+                <li>将 <strong>Visual Studio Code</strong> 图标拖动到 <strong>Applications</strong> 文件夹</li>
+                <li>打开 VSCode，等待初始化完成</li>
+            </ol>
+        </div>
+
+        <div class="tip">
+            <p>如果你已经安装过这两个软件，可以跳过此步骤，直接进入第 2 步。</p>
+        </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card" id="step2">
+        <div class="step-number">2</div>
+        <h2>在 VSCode 中安装 Claude Code 插件</h2>
+
+        <ol>
+            <li>
+                打开 <strong>VSCode</strong>
+            </li>
+            <li>
+                点击左侧边栏的 <strong>扩展图标</strong>（四个方块的图标），或使用快捷键 <code>Cmd + Shift + X</code>
+            </li>
+            <li>
+                在搜索框中输入 <code>Claude Code</code>
+            </li>
+            <li>
+                找到由 <strong>Anthropic</strong> 发布的 <strong>Claude Code</strong> 插件（注意认准官方发布者）
+            </li>
+            <li>
+                点击 <strong>Install（安装）</strong> 按钮
+            </li>
+            <li>
+                安装完成后，左侧边栏会出现 Claude Code 的图标，点击即可打开 Claude Code 面板
+            </li>
+        </ol>
+
+        <div class="tip">
+            <p>安装完成后，先不要急着使用。我们需要先通过 CC Switch 配置好环境变量，Claude Code 才能连接到公司的 API 中转站。</p>
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card" id="step3">
+        <div class="step-number">3</div>
+        <h2>在中转站触发 CC Switch 配置</h2>
+        <p>公司的 API 中转站提供了一键导入 CC Switch 的功能，操作如下：</p>
+
+        <ol>
+            <li>
+                用浏览器打开 <a href="https://wcn1mla7jy1y.feishu.cn/wiki/W9TuwmWgAi7SlQkWulpcpnJfnYf?from=from_copylink" target="_blank">公司 API 中转站</a>，使用飞书账号登录
+            </li>
+            <li>
+                进入 <strong>API Keys</strong> 页面，点击右上角的 <strong>"+ Create API Key"</strong> 按钮，创建一个默认分组的 API Key
+            </li>
+            <li>
+                点击对应 API Key 行右侧的 <strong>操作菜单（...）</strong> 按钮
+            </li>
+            <li>
+                在弹出的菜单中，点击 <strong>"CC Switch"</strong> 选项
+            </li>
+        </ol>
+
+        <div class="img-wrapper">
+            <img src="images/02-中转站菜单.png" alt="中转站 CC Switch 菜单">
+            <p class="img-caption">点击 API Key 右侧的 ... 按钮，在菜单中选择 "CC Switch"</p>
+        </div>
+
+        <ol start="5">
+            <li>
+                弹出 <strong>"Import to CC Switch"</strong> 对话框，确认以下配置：
+                <ul>
+                    <li><strong>Application</strong>：选择 <strong>Claude</strong></li>
+                    <li><strong>Name</strong>：自定义名称（如 "My Claude"）</li>
+                    <li><strong>Primary Model</strong> <span class="badge badge-required">必填</span>：选择你需要的模型（如 <code>anthropic/claude-opus-4.6</code>）</li>
+                    <li><strong>Haiku Model</strong>：按需选择</li>
+                    <li><strong>Sonnet Model</strong>：按需选择</li>
+                    <li><strong>Opus Model</strong>：按需选择</li>
+                </ul>
+            </li>
+            <li>
+                点击 <strong>"Open CC Switch"</strong> 按钮，配置会自动导入到 CC Switch 中
+            </li>
+        </ol>
+
+        <div class="img-wrapper">
+            <img src="images/03-导入弹窗.png" alt="Import to CC Switch 弹窗">
+            <p class="img-caption">"Import to CC Switch" 弹窗，配置好各项参数后点击 "Open CC Switch"</p>
+        </div>
+
+        <div class="warning">
+            <p>确保在此步骤之前已经安装并打开了 CC Switch，否则点击 "Open CC Switch" 时可能无法正常跳转。</p>
+        </div>
+
+        <ol start="7">
+            <li>
+                CC Switch 会自动弹出 <strong>"Confirm Import Provider"</strong> 确认窗口，显示即将导入的配置信息（包括 App Type、API Endpoint、API Key、各模型配置等）
+            </li>
+            <li>
+                确认信息无误后，点击 <strong>"Import"</strong> 按钮完成导入
+            </li>
+        </ol>
+
+        <div class="img-wrapper">
+            <img src="images/04-确认导入.png" alt="CC Switch 确认导入">
+            <p class="img-caption">CC Switch 弹出确认窗口，核对信息后点击 "Import"</p>
+        </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card" id="step4">
+        <div class="step-number">4</div>
+        <h2>使用 CC Switch 切换环境变量</h2>
+        <p>导入完成后，在 CC Switch 中激活配置：</p>
+
+        <ol>
+            <li>
+                打开 <strong>CC Switch</strong>，在 Provider 列表中找到刚导入的配置（如 "My Claude"）
+            </li>
+            <li>
+                点击该配置项，当右侧显示 <strong>"In Use"</strong> 标记时，表示环境变量已激活
+            </li>
+        </ol>
+
+        <div class="img-wrapper">
+            <img src="images/05-激活配置.png" alt="CC Switch 配置已激活">
+            <p class="img-caption">配置项显示 "In Use"，表示环境变量已成功激活</p>
+        </div>
+
+        <ol start="3">
+            <li>
+                <strong>重新打开 VSCode</strong>（或重新打开 Claude Code 面板），即可通过公司中转站使用 Claude Code
+            </li>
+        </ol>
+
+        <div class="sub-section">
+            <h3>切换不同配置</h3>
+            <p>如果你有多个 API Key 或需要切换不同的模型配置：</p>
+            <ol>
+                <li>点击菜单栏的 CC Switch 图标</li>
+                <li>选择你想要切换到的配置项</li>
+                <li>重新打开 VSCode 或 Claude Code 面板使新配置生效</li>
+            </ol>
+        </div>
+
+        <div class="tip">
+            <p>每次切换配置后，建议重启 VSCode 以确保环境变量被正确加载。</p>
+        </div>
+    </div>
+
+    <!-- Troubleshooting -->
+    <div class="step-card">
+        <h2>常见问题</h2>
+
+        <div class="sub-section">
+            <h3>Q: Claude Code 提示无法连接？</h3>
+            <p>A: 请检查以下几点：</p>
+            <ul>
+                <li>CC Switch 是否已激活正确的配置</li>
+                <li>是否在切换配置后重启了 VSCode</li>
+                <li>API Key 是否处于 <strong>Enabled</strong> 状态（在中转站检查）</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>Q: CC Switch 没有收到中转站的导入？</h3>
+            <p>A: 请确保：</p>
+            <ul>
+                <li>CC Switch 已安装并正在运行（菜单栏可以看到图标）</li>
+                <li>尝试重新点击中转站的 "CC Switch" → "Open CC Switch"</li>
+            </ul>
+        </div>
+
+        <div class="sub-section">
+            <h3>Q: 如何确认当前使用的是哪个配置？</h3>
+            <p>A: 点击菜单栏的 CC Switch 图标，当前激活的配置旁边会有勾选标记。</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">
+    <p>时空壶内部文档 &nbsp;|&nbsp; 如有问题请联系 IT 支持</p>
+</div>
+
+</body>
+</html>
